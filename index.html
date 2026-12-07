@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xyrox Stalking</title>
+<style>
+:root{--bg:#f4f0e6;--ink:#111;--card:#fff;--y:#ffd43b;--p:#ff6b9d;--c:#4dd9e8;--g:#7bed9f;--r:#ff5252;--sh:6px 6px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:40px 40px;background-blend-mode:soft-light}
+svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+svg.i.f{fill:currentColor;stroke:none}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:3px solid var(--ink);box-shadow:var(--sh);padding:12px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.5px;text-transform:uppercase}
+.mark{width:42px;height:42px;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;transform:rotate(-6deg)}
+.mark svg{width:26px;height:26px}
+.ver{background:var(--ink);color:var(--y);font-weight:800;font-size:.75rem;padding:4px 9px;border:2px solid var(--ink)}
+.hero{margin:22px 0 16px}
+.hero h1{font-size:clamp(2rem,8vw,3.2rem);line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-2px}
+.hero h1 span{background:var(--p);padding:0 8px;border:3px solid var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+.hero p{margin-top:12px;font-weight:600;max-width:520px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tab{font:inherit;font-weight:800;text-transform:uppercase;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--card);border:3px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.1s}
+.tab svg{width:26px;height:26px}
+.tab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tab.on{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);background:var(--tc)}
+.panel{background:var(--card);border:3px solid var(--ink);box-shadow:var(--sh);padding:16px}
+.panel label{display:flex;align-items:center;gap:8px;font-weight:800;text-transform:uppercase;font-size:.8rem;margin-bottom:8px}
+.row{display:flex;gap:10px}
+.inp{flex:1;display:flex;align-items:center;gap:8px;border:3px solid var(--ink);padding:0 12px;background:var(--bg);min-width:0}
+.inp input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;padding:13px 0;outline:none;font-size:1rem}
+.btn{font:inherit;font-weight:900;text-transform:uppercase;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--y);border:3px solid var(--ink);padding:0 18px;cursor:pointer;box-shadow:4px 4px 0 var(--tc,var(--p));transition:.1s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:disabled{opacity:.6;cursor:wait}
+#out{margin-top:18px}
+.msg{display:flex;align-items:center;gap:10px;font-weight:800;padding:14px;border:3px solid var(--ink);box-shadow:var(--sh)}
+.msg.err{background:var(--r);color:#fff}
+.msg.load{background:var(--y)}
+.spin{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:var(--sh);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.top{display:flex;gap:14px;align-items:center;padding:16px;background:var(--tc);border-bottom:3px solid var(--ink)}
+.av{width:92px;height:92px;border:3px solid var(--ink);background:var(--card);object-fit:cover;flex:none;box-shadow:4px 4px 0 var(--ink)}
+.nm{min-width:0}
+.nm h2{font-size:1.4rem;font-weight:900;line-height:1.1;word-break:break-word;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm .un{font-weight:700;word-break:break-all}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:800;text-transform:uppercase;padding:3px 8px;border:2px solid var(--ink);background:var(--card)}
+.tag.ok{background:var(--g)}.tag.bad{background:var(--r);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.st{padding:14px 10px;text-align:center;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.st svg{width:22px;height:22px;margin-bottom:4px}
+.st b{display:block;font-size:1.4rem;font-weight:900}
+.st small{font-weight:700;text-transform:uppercase;font-size:.68rem}
+.sec{padding:14px 16px;border-bottom:3px solid var(--ink)}
+.sec:last-child{border-bottom:0}
+.sec h3{display:flex;align-items:center;gap:8px;text-transform:uppercase;font-size:.85rem;font-weight:900;margin-bottom:8px}
+.sec p{font-weight:600;line-height:1.5;word-break:break-word;white-space:pre-wrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.kv div{border:2px solid var(--ink);padding:8px 10px;background:var(--bg);font-weight:700;word-break:break-all}
+.kv small{display:block;font-size:.65rem;text-transform:uppercase;font-weight:800;opacity:.7}
+.game{border:3px solid var(--ink);padding:10px 12px;margin-top:8px;background:var(--bg);box-shadow:3px 3px 0 var(--ink)}
+.game b{display:block;font-weight:900;word-break:break-word}
+.game span{font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin:4px 12px 0 0}
+.empty{font-weight:700;opacity:.65}
+.lnk{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--y);background:var(--ink);font-weight:900;text-transform:uppercase;padding:14px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--tc);transition:.1s}
+.lnk:hover{transform:translate(-2px,-2px)}
+.lnk:active{transform:translate(3px,3px);box-shadow:none}
+footer{margin-top:28px;text-align:center;font-weight:800;text-transform:uppercase;font-size:.78rem}
+footer span{background:var(--ink);color:var(--y);padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
+@media(max-width:480px){.top{flex-direction:column;text-align:center}.nm h2,.tags{justify-content:center}.btn span{display:none}.btn{padding:0 16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+<symbol id="rb" viewBox="0 0 24 24"><path d="M5.2 1.5 1.5 18.8l17.3 3.7L22.5 5.2zM9.6 9.5l4.9 1-1 4.9-4.9-1z" fill-rule="evenodd"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.4.7 4 2.5 4 5.6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5M18 13v8M14 17h8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h5"/></symbol>
+<symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="m8.5 3 3.5 6 3.5-6M12 11v6"/></symbol>
+<symbol id="game" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="bio" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="logo"><div class="mark"><svg class="i"><use href="#eye"/></svg></div>Xyrox Stalking</div>
+  <span class="ver">V1</span>
+</header>
+
+<section class="hero">
+  <h1>Intip <span>profil</span> siapa saja</h1>
+  <p>Pilih platform, masukkan username, dan lihat info profilnya dalam sekejap.</p>
+</section>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="panel">
+  <label id="lbl"></label>
+  <div class="row">
+    <div class="inp"><svg class="i"><use href="#at"/></svg><input id="q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <button class="btn" id="go"><svg class="i"><use href="#search"/></svg><span>Stalk</span></button>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<footer><span><svg class="i"><use href="#eye"/></svg>Xyrox Stalking V1 &middot; Powered by Fiq Dev</span></footer>
+</div>
+
+<script>
+const API="https://api.nexadev.my.id/api/";
+const P={
+  tiktok:{n:"TikTok",icon:"tt",ep:"tiktokstalker",ph:"fiq.dev",col:"#4dd9e8"},
+  roblox:{n:"Roblox",icon:"rb",ep:"roblox",ph:"Linkmon99",col:"#ff5252"},
+  instagram:{n:"Instagram",icon:"ig",ep:"instagramstalker",ph:"Kyzeee48",col:"#ff6b9d"}
+};
+let cur="tiktok";
+const $=id=>document.getElementById(id);
+const ic=(n,c="")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
+const fill=n=>n==="tt"||n==="rb"?"f":"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const num=n=>n==null?"-":Number(n).toLocaleString("id-ID");
+const date=d=>{if(!d)return"-";const x=new Date(d);return isNaN(x)?"-":x.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+
+function setTheme(){
+  const p=P[cur];
+  document.documentElement.style.setProperty("--tc",p.col);
+  $("lbl").innerHTML=ic(p.icon,fill(p.icon))+" Username "+p.n;
+  $("q").placeholder="contoh: "+p.ph;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.k===cur));
+}
+function buildTabs(){
+  $("tabs").innerHTML=Object.entries(P).map(([k,p])=>`<button class="tab" data-k="${k}" style="--tc:${p.col}">${ic(p.icon,fill(p.icon))}${p.n}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{cur=t.dataset.k;$("out").innerHTML="";setTheme();$("q").focus()});
+}
+const msg=(t,c,i)=>`<div class="msg ${c}">${ic(i,c==="load"?"spin":"")}<span>${esc(t)}</span></div>`;
+
+async function stalk(){
+  const u=$("q").value.trim().replace(/^@/,"");
+  if(!u){$("out").innerHTML=msg("Username tidak boleh kosong!","err","alert");return}
+  const p=P[cur],btn=$("go");
+  btn.disabled=true;
+  $("out").innerHTML=msg("Mencari profil "+u+"...","load","loader");
+  try{
+    const r=await fetch(API+p.ep+"?username="+encodeURIComponent(u));
+    if(!r.ok)throw new Error("Server error ("+r.status+")");
+    const j=await r.json();
+    if(!j||!j.status||!j.data)throw new Error("Username tidak ditemukan.");
+    $("out").innerHTML=cur==="roblox"?roblox(j.data):social(j.data,p);
+  }catch(e){
+    $("out").innerHTML=msg(e.message||"Gagal mengambil data.","err","alert");
+  }finally{btn.disabled=false}
+}
+
+const tag=(ok,y,n,iy,inn)=>`<span class="tag ${ok?"ok":""}">${ic(ok?iy:inn)}${ok?y:n}</span>`;
+const stat=(i,v,l)=>`<div class="st">${ic(i)}<b>${num(v)}</b><small>${l}</small></div>`;
+const img=s=>`<img class="av" src="${esc(s)}" alt="foto profil" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`;
+
+function social(d,p){
+  const st=[stat("grid",d.posts,"Post"),stat("users",d.followers,"Followers"),stat("plus",d.following,"Following")];
+  if(cur==="tiktok"||d.likes)st.push(stat("heart",d.likes,"Likes"));
+  return `<div class="card">
+  <div class="top">${img(d.photo)}<div class="nm"><h2>${esc(d.name||d.username)}</h2><div class="un">@${esc(d.username)}</div>
+  <div class="tags">${tag(d.verified,"Verified","Belum verified","check","x")}${tag(!d.private,"Publik","Private",d.private?"lock":"globe",d.private?"lock":"globe")}</div></div></div>
+  <div class="stats">${st.join("")}</div>
+  <div class="sec"><h3>${ic("bio")}Bio</h3>${d.bio?`<p>${esc(d.bio)}</p>`:`<p class="empty">Tidak ada bio.</p>`}</div>
+  <div class="sec"><h3>${ic("id")}Detail</h3><div class="kv"><div><small>ID</small>${esc(d.id)}</div><div><small>Platform</small>${p.n}</div></div></div>
+  </div>`;
+}
+
+function roblox(d){
+  const games=(d.games||[]).map(g=>`<div class="game"><b>${esc(g.name)}</b>
+  <span>${ic("play","f")}${num(g.placeVisits)} visits</span><span>${ic("cal")}Dibuat ${date(g.created)}</span><span>${ic("clock")}Update ${date(g.updated)}</span></div>`).join("");
+  const badges=(d.badges||[]).map(b=>`<span class="tag">${ic("medal")}${esc(b.name||b)}</span>`).join("");
+  return `<div class="card">
+  <div class="top">${img(d.avatar)}<div class="nm"><h2>${esc(d.displayName||d.name)}</h2><div class="un">@${esc(d.name)}</div>
+  <div class="tags">${tag(d.hasVerifiedBadge,"Verified","Belum verified","check","x")}<span class="tag ${d.isBanned?"bad":"ok"}">${ic(d.isBanned?"ban":"check")}${d.isBanned?"Banned":"Aktif"}</span></div></div></div>
+  <div class="stats">${stat("users",d.friends,"Friends")}${stat("users",d.followers,"Followers")}${stat("plus",d.followings,"Following")}</div>
+  <div class="sec"><h3>${ic("bio")}Deskripsi</h3>${d.description?`<p>${esc(d.description)}</p>`:`<p class="empty">Tidak ada deskripsi.</p>`}</div>
+  <div class="sec"><h3>${ic("id")}Detail</h3><div class="kv"><div><small>User ID</small>${esc(d.id)}</div><div><small>Akun dibuat</small>${date(d.created)}</div>${d.externalAppDisplayName?`<div><small>External name</small>${esc(d.externalAppDisplayName)}</div>`:""}</div></div>
+  <div class="sec"><h3>${ic("user")}Profile</h3><a class="lnk" href="https://www.roblox.com/users/${encodeURIComponent(d.id)}/profile" target="_blank" rel="noopener noreferrer">${ic("rb","f")}Buka Profile Roblox ${ic("globe")}</a></div>
+  <div class="sec"><h3>${ic("medal")}Badges (${(d.badges||[]).length})</h3>${badges?`<div class="tags">${badges}</div>`:`<p class="empty">Belum ada badge.</p>`}</div>
+  <div class="sec"><h3>${ic("game")}Games (${(d.games||[]).length})</h3>${games||`<p class="empty">Belum ada game.</p>`}</div>
+  </div>`;
+}
+
+$("go").onclick=stalk;
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")stalk()});
+buildTabs();setTheme();
+</script>
+</body>
+</html>
